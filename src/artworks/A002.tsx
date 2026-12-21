@@ -1,9 +1,9 @@
 // @ts-nocheck
 import React from "react";
-import Sketch from "react-p5";
+import Sketch from "../utils/P5Sketch";
 
 const Artwork = (props) => {
-  const seed = window.localStorage.getItem("signature");
+  const seed = window.localStorage.getItem("seed");
   const canvasWidth = window.innerWidth;
   const canvasHeight = window.innerHeight;
   const sizes = [25, 60, 100, 200, 300, 400];

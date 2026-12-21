@@ -1,6 +1,6 @@
 // @ts-nocheck
 import React from "react";
-import Sketch from "react-p5";
+import Sketch from "../utils/P5Sketch";
 
 const Artwork = (props) => {
   const canvasWidth = window.innerWidth;

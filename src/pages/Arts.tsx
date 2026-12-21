@@ -1,8 +1,7 @@
 import React, { Suspense, useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
-//material-ui
+// material-ui
 import Typography from "@mui/material/Typography";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
@@ -27,7 +26,7 @@ import ListItemButton from "@mui/material/ListItemButton";
 import ListItemAvatar from "@mui/material/ListItemAvatar";
 import ListItemText from "@mui/material/ListItemText";
 import Paper from "@mui/material/Paper";
-//icons
+// icons
 import Icon from "../utils/Icon";
 import { mdiClose, mdiOpenInNew, mdiImage, mdiCheck, mdiRadioboxBlank } from "@mdi/js";
 // custom
@@ -35,74 +34,77 @@ import { artworkIndex } from "../artworks/ArtworkIndex";
 
 const STATIC_IMAGE_URL = "https://gateway.pinata.cloud/ipfs/QmaQF2DBoFtsqZ7G3EmWghtt2REwYYCsyWUJ2jbouf39Xv/";
 
+type FilterKey = "all" | "starred" | "noise" | "color" | "animated";
+
+const FILTERS: readonly { key: FilterKey; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "starred", label: "Favorites" },
+  { key: "noise", label: "Seed Supported" },
+  { key: "color", label: "Color Theory" },
+  { key: "animated", label: "Animated" },
+];
+
+const formatDate = (date: Date | string | number) =>
+  Intl.DateTimeFormat("default", { year: "2-digit", month: "long", day: "numeric" }).format(new Date(date));
+
 const Arts = () => {
   const { t } = useTranslation();
   const [dialog, setDialog] = useState(false);
-  const [currentContent, setCurrentContent] = useState(<></>);
+  const [currentContent, setCurrentContent] = useState<React.ReactNode>(null);
   const [currentTitle, setCurrentTitle] = useState("");
-  const [signatureCollapsed, setSignatureCollapsed] = useState(false);
   const [customCollapsed, setCustomCollapsed] = useState(false);
-  const [seed, setSeed] = useState<string | null>(null);
-  const [customField, setCustomField] = useState("");
-  const [filter, setFilter] = useState("starred");
+  const [seed, setSeed] = useState<string | null>(() => window.localStorage.getItem("seed"));
+  const [customField, setCustomField] = useState(() => window.localStorage.getItem("seed") ?? "");
+  const [filter, setFilter] = useState<FilterKey>("starred");
   const navigate = useNavigate();
+  const { id } = useParams();
 
-  const param = useParams();
-  console.log(param);
-
-  const handledialogOpen = () => {
-    setDialog(true);
-  };
-  const handledialogClose = () => {
+  const handleDialogClose = () => {
     setDialog(false);
     setCurrentTitle("");
-    setCurrentContent(<></>);
+    setCurrentContent(null);
     navigate("/arts", { replace: false });
   };
 
   useEffect(() => {
-    if (param["id"]) {
-      const currentArtwork = artworkIndex.find((x) => x.id === param.id);
+    if (id) {
+      const currentArtwork = artworkIndex.find((x) => x.id === id);
       if (currentArtwork) {
         setCurrentTitle(currentArtwork.primary);
         setCurrentContent(currentArtwork.content);
-        handledialogOpen();
+        setDialog(true);
       }
-    }
-  }, [param]);
-  const handleSwitch = (item: string) => {
-    if (item === "customCollapsed") {
-      setSignatureCollapsed(false);
-      setCustomCollapsed(!customCollapsed);
     } else {
-      setSignatureCollapsed(!signatureCollapsed);
-      setCustomCollapsed(false);
+      setDialog(false);
+      setCurrentTitle("");
+      setCurrentContent(null);
     }
-  };
-  const formatDate = (date: Date | string | number) => {
-    return Intl.DateTimeFormat("default", { year: "2-digit", month: "long", day: "numeric" }).format(new Date(date));
-  };
+  }, [id]);
+
   const storeSeed = () => {
     window.localStorage.setItem("seed", customField);
     setSeed(customField);
   };
+
   const removeSeed = () => {
     window.localStorage.removeItem("seed");
     setSeed(null);
+    setCustomField("");
   };
-  const handleCustomSeed = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setCustomField(event.target.value);
-  };
-  const handleFilter = (filter: string) => {
-    setFilter(filter);
-  };
-  const checkFilter = (color: boolean, noise: boolean, animated: boolean, starred: boolean) => {
-    while (filter === "all") return true;
-    while (filter === "starred" && starred) return true;
-    while (filter === "noise" && noise) return true;
-    while (filter === "color" && color) return true;
-    while (filter === "animated" && animated) return true;
-    return false;
+
+  const matchesFilter = (item: (typeof artworkIndex)[number]): boolean => {
+    switch (filter) {
+      case "all":
+        return true;
+      case "starred":
+        return !!item.starred;
+      case "noise":
+        return !!item.noise;
+      case "color":
+        return !!item.color;
+      case "animated":
+        return !!item.animated;
+    }
   };
 
   return (
@@ -115,10 +117,8 @@ const Arts = () => {
         alignItems: "flex-start",
       }}
     >
-      <Helmet>
-        <title>Simon Buechi Artworks</title>
-        <meta name="description" content="Generative artworks created with p5.js and crypto signatures" />
-      </Helmet>
+      <title>Simon Buechi Artworks</title>
+      <meta name="description" content="Generative artworks created with p5.js" />
       <Grid size={{ xs: 12, md: 12 }}>
         <Typography variant="h2" gutterBottom>
           {t("arts.title")}
@@ -129,34 +129,37 @@ const Arts = () => {
         <Typography variant="body2" gutterBottom>
           {t("arts.draftsAbout")}
         </Typography>
-        <Box
-          sx={{
-            mt: 1,
-            mb: 3,
-          }}
-        >
-          <Button color="primary" variant="outlined" component="a" href="https://p5js.org" startIcon={<Icon path={mdiOpenInNew} />}>
+        <Box sx={{ mt: 1, mb: 3 }}>
+          <Button
+            color="primary"
+            variant="outlined"
+            component="a"
+            href="https://p5js.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            startIcon={<Icon path={mdiOpenInNew} />}
+          >
             Learn about P5
           </Button>
         </Box>
         <Tooltip title={t("arts.seedSwitchTooltip")}>
           <FormControlLabel
             value="end"
-            control={<Switch color="primary" checked={customCollapsed} onClick={() => handleSwitch("customCollapsed")} />}
+            control={<Switch color="primary" checked={customCollapsed} onChange={(_, checked) => setCustomCollapsed(checked)} />}
             label={t("arts.seedSwitchLabel")}
             labelPlacement="end"
           />
         </Tooltip>
         <Collapse in={customCollapsed}>
           <TextField
-            name="name"
+            name="seed"
             label={t("arts.seedLabel")}
             helperText={t("arts.seedHelper")}
             fullWidth
             margin="normal"
             variant="outlined"
             value={customField}
-            onChange={handleCustomSeed}
+            onChange={(event) => setCustomField(event.target.value)}
             disabled={seed !== null}
             slotProps={{
               input: {
@@ -177,72 +180,33 @@ const Arts = () => {
             }}
           />
         </Collapse>
-        <Box
-          sx={{
-            my: 3,
-          }}
-        >
+        <Box sx={{ my: 3 }}>
           <Typography variant="h2" gutterBottom>
             {t("arts.draftsTitle")}
           </Typography>
           <Paper>
-            <Box
-              sx={{
-                py: 2,
-                px: 2,
-              }}
-            >
-              <Chip
-                color={filter === "all" ? "primary" : "default"}
-                size="small"
-                label="All"
-                variant={filter === "all" ? "filled" : "outlined"}
-                clickable
-                onClick={() => handleFilter("all")}
-                icon={filter === "all" ? <Icon path={mdiCheck} /> : <Icon path={mdiRadioboxBlank} />}
-              />
-              <Chip
-                color={filter === "starred" ? "primary" : "default"}
-                size="small"
-                label="Favorites"
-                variant={filter === "starred" ? "filled" : "outlined"}
-                clickable
-                onClick={() => handleFilter("starred")}
-                icon={filter === "starred" ? <Icon path={mdiCheck} /> : <Icon path={mdiRadioboxBlank} />}
-              />
-              <Chip
-                color={filter === "noise" ? "primary" : "default"}
-                size="small"
-                label="Seed Supported"
-                variant={filter === "noise" ? "filled" : "outlined"}
-                clickable
-                onClick={() => handleFilter("noise")}
-                icon={filter === "noise" ? <Icon path={mdiCheck} /> : <Icon path={mdiRadioboxBlank} />}
-              />
-              <Chip
-                color={filter === "color" ? "primary" : "default"}
-                size="small"
-                label="Color Theory"
-                variant={filter === "color" ? "filled" : "outlined"}
-                clickable
-                onClick={() => handleFilter("color")}
-                icon={filter === "color" ? <Icon path={mdiCheck} /> : <Icon path={mdiRadioboxBlank} />}
-              />
-              <Chip
-                color={filter === "animated" ? "primary" : "default"}
-                size="small"
-                label="Animated"
-                variant={filter === "animated" ? "filled" : "outlined"}
-                clickable
-                onClick={() => handleFilter("animated")}
-                icon={filter === "animated" ? <Icon path={mdiCheck} /> : <Icon path={mdiRadioboxBlank} />}
-              />
+            <Box sx={{ py: 2, px: 2 }}>
+              {FILTERS.map(({ key, label }) => {
+                const active = filter === key;
+                return (
+                  <Chip
+                    key={key}
+                    color={active ? "primary" : "default"}
+                    size="small"
+                    label={label}
+                    variant={active ? "filled" : "outlined"}
+                    clickable
+                    onClick={() => setFilter(key)}
+                    icon={<Icon path={active ? mdiCheck : mdiRadioboxBlank} />}
+                  />
+                );
+              })}
             </Box>
             <List dense>
               {artworkIndex.map(
                 (item, index) =>
-                  checkFilter(!!item.color, !!item.noise, !!item.animated, !!item.starred) && (
-                    <Zoom in key={index}>
+                  matchesFilter(item) && (
+                    <Zoom in key={item.id}>
                       <div>
                         <ListItem
                           disablePadding
@@ -250,14 +214,19 @@ const Arts = () => {
                             <>
                               {item.staticImage && (
                                 <Tooltip title={t("arts.artworkTooltipImage")}>
-                                  <IconButton edge="end" href={STATIC_IMAGE_URL + "large/" + item.id + ".jpg"} target="_blank">
+                                  <IconButton
+                                    edge="end"
+                                    href={STATIC_IMAGE_URL + "large/" + item.id + ".jpg"}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                  >
                                     <Icon path={mdiImage} />
                                   </IconButton>
                                 </Tooltip>
                               )}
                               {item.link && (
                                 <Tooltip title={t("arts.artworkTooltipLink")}>
-                                  <IconButton edge="end" href={item.link} target="_blank">
+                                  <IconButton edge="end" href={item.link} target="_blank" rel="noopener noreferrer">
                                     <Icon path={mdiOpenInNew} />
                                   </IconButton>
                                 </Tooltip>
@@ -271,7 +240,7 @@ const Arts = () => {
                                 <Avatar>{index}</Avatar>
                               </ListItemAvatar>
                             </Tooltip>
-                            <ListItemText primary={item.primary + " (" + formatDate(item.date) + ")"} secondary={item.secondary} />
+                            <ListItemText primary={`${item.primary} (${formatDate(item.date)})`} secondary={item.secondary} />
                           </ListItemButton>
                         </ListItem>
                       </div>
@@ -281,10 +250,10 @@ const Arts = () => {
             </List>
           </Paper>
         </Box>
-        <Dialog fullScreen onClose={handledialogClose} aria-labelledby="dialog" open={dialog}>
+        <Dialog fullScreen onClose={handleDialogClose} aria-labelledby="dialog" open={dialog}>
           <AppBar color="transparent" position="fixed">
             <Toolbar>
-              <Button startIcon={<Icon path={mdiClose} />} color="primary" variant="contained" onClick={handledialogClose}>
+              <Button startIcon={<Icon path={mdiClose} />} color="primary" variant="contained" onClick={handleDialogClose}>
                 {currentTitle}
               </Button>
             </Toolbar>

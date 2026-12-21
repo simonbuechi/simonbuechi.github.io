@@ -1,11 +1,11 @@
 // @ts-nocheck
 import React from "react";
-import Sketch from "react-p5";
+import Sketch from "../utils/P5Sketch";
 
 //global constants
 const canvasWidth = window.innerWidth;
 // const canvasHeight = window.innerHeight;
-const SEED = window.localStorage.getItem("signature");
+const SEED = window.localStorage.getItem("seed");
 const COLOR_BLOCK_SIZE = 40;
 const SPACING = 10;
 

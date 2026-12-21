@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import i18n from "../i18n/i18n";
-//material-ui
+// material-ui
 import Tooltip from "@mui/material/Tooltip";
 import Button from "@mui/material/Button";
 import ButtonGroup from "@mui/material/ButtonGroup";
@@ -12,38 +11,38 @@ import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 
 function Settings() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [dialogDisclaimer, setDialogDisclaimer] = useState(false);
 
-  const handleDialogDisclaimerOpen = () => {
-    setDialogDisclaimer(true);
-  };
-  const handleDialogDisclaimerClose = () => {
-    setDialogDisclaimer(false);
-  };
-  const handleLangChange = (name: string) => (_event: React.MouseEvent<HTMLButtonElement>) => {
-    i18n.changeLanguage(name);
+  const currentLang = i18n.resolvedLanguage ?? i18n.language;
+  const isEn = currentLang.startsWith("en");
+  const isDe = currentLang.startsWith("de");
+
+  const handleDialogDisclaimerOpen = () => setDialogDisclaimer(true);
+  const handleDialogDisclaimerClose = () => setDialogDisclaimer(false);
+  const handleLangChange = (lang: string) => () => {
+    void i18n.changeLanguage(lang);
   };
 
   return (
     <React.Fragment>
       <ButtonGroup color="primary" size="small">
-        <Tooltip title={i18n.language === "en" ? "" : t("base.toEnglish")}>
-          <Button onClick={handleLangChange("en")} disabled={i18n.language === "en" ? true : false}>
-            En
-          </Button>
+        <Tooltip title={isEn ? "" : t("base.toEnglish")}>
+          <span>
+            <Button onClick={handleLangChange("en")} disabled={isEn}>
+              En
+            </Button>
+          </span>
         </Tooltip>
-        <Tooltip title={i18n.language === "de" ? "" : t("base.toGerman")}>
-          <Button onClick={handleLangChange("de")} disabled={i18n.language === "de" ? true : false}>
-            De
-          </Button>
+        <Tooltip title={isDe ? "" : t("base.toGerman")}>
+          <span>
+            <Button onClick={handleLangChange("de")} disabled={isDe}>
+              De
+            </Button>
+          </span>
         </Tooltip>
       </ButtonGroup>
-      <Box
-        sx={{
-          mt: 1,
-        }}
-      >
+      <Box sx={{ mt: 1 }}>
         <Tooltip title="Disclaimer">
           <Button size="small" variant="outlined" color="primary" onClick={handleDialogDisclaimerOpen}>
             Disclaimer

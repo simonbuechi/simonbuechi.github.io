@@ -70,7 +70,7 @@ function Start() {
           }}
         >
           <div className="skewed-frame">
-            <img src={portraitBig} alt="simon buechi portrait" />
+            <img src={portraitBig} alt="simon buechi portrait" fetchPriority="high" />
           </div>
         </Box>
       </Grid>

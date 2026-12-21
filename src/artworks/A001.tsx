@@ -1,12 +1,12 @@
 // @ts-nocheck
 import React from "react";
-import Sketch from "react-p5";
+import Sketch from "../utils/P5Sketch";
 
 const Artwork = (props) => {
   //global constants
   const CANVAS_WIDTH = document.documentElement.clientWidth;
   const CAVNAS_HEIGHT = document.documentElement.clientHeight;
-  const seed = window.localStorage.getItem("signature");
+  const seed = window.localStorage.getItem("seed");
   const COLOR_VARIANCE = 40;
   const COLOR_BRIGHTNESS_MIN = 40;
   const COLOR_BRIGHTNESS_MAX = 90;

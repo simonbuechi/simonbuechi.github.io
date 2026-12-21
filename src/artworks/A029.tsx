@@ -1,6 +1,6 @@
 // @ts-nocheck
 import React from "react";
-import Sketch from "react-p5";
+import Sketch from "../utils/P5Sketch";
 
 // see https://openprocessing.org/sketch/383911 for further optimization
 
@@ -8,7 +8,7 @@ const Artwork = (props) => {
   //global constants
   const CANVAS_WIDTH = window.localStorage.getItem("customWidth") ? window.localStorage.getItem("customWidth") : window.innerWidth;
   const CANVAS_HEIGHT = window.localStorage.getItem("customHeight") ? window.localStorage.getItem("customHeight") : window.innerHeight;
-  const SEED = window.localStorage.getItem("signature");
+  const SEED = window.localStorage.getItem("seed");
   let toggle;
   const customColour = ["#ff0054", "#cc2936", "#ffb7c4", "#44e5e7", "#028090", "#9cedeb", "#ffbc42", "#ff9505", "#fff3b0", "#E87D1E"];
 

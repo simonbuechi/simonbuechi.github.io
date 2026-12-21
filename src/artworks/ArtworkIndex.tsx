@@ -53,7 +53,7 @@ export const artworkIndex = [
     primary: "Bar code",
     secondary: "A simple case of color theory",
     staticImage: true,
-    date: new Date(2020, 12, 5),
+    date: new Date(2021, 0, 5),
     content: <A001 />,
     color: true,
     noise: true,

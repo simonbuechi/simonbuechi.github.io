@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { Helmet } from "react-helmet-async";
 //material-ui
 import Typography from "@mui/material/Typography";
 import Grid from "@mui/material/Grid";
@@ -72,10 +71,8 @@ function Projects() {
         alignItems: "flex-start",
       }}
     >
-      <Helmet>
-        <title>Simon Buechi | Projects</title>
-        <meta name="description" content="Simon Buechi Büchi projects" />
-      </Helmet>
+      <title>Simon Buechi | Projects</title>
+      <meta name="description" content="Simon Buechi Büchi projects" />
       <Grid size={{ xs: 12, md: 12 }}>
         <Typography variant="h2" gutterBottom>
           {t("projects.title")}
@@ -118,7 +115,7 @@ function Projects() {
       <Grid size={{ xs: 12, md: 4 }}>
         <Box className="skewed-frame-container">
           <div className="skewed-frame">
-            <img src={portrait} alt="simon buechi" />
+            <img src={portrait} alt="simon buechi" loading="lazy" />
           </div>
         </Box>
       </Grid>

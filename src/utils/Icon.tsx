@@ -4,10 +4,10 @@ interface IconProps extends SvgIconProps {
   path: string;
 }
 
-function Icon(props: IconProps) {
+function Icon({ path, ...rest }: IconProps) {
   return (
-    <SvgIcon {...props}>
-      <path d={props.path} />
+    <SvgIcon {...rest}>
+      <path d={path} />
     </SvgIcon>
   );
 }

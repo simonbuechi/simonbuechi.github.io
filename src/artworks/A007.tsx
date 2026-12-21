@@ -1,6 +1,6 @@
 // @ts-nocheck
 import React from "react";
-import Sketch from "react-p5";
+import Sketch from "../utils/P5Sketch";
 
 const Artwork = (props) => {
   const CRYSTAL_SIZE = 150;

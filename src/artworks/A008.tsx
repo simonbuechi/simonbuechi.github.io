@@ -1,6 +1,6 @@
 // @ts-nocheck
 import React from "react";
-import Sketch from "react-p5";
+import Sketch from "../utils/P5Sketch";
 
 // inspired by https://openprocessing.org/sketch/1006142
 
@@ -8,7 +8,7 @@ const Artwork = (props) => {
   // get seed from localstorage
   const CANVAS_WIDTH = window.localStorage.getItem("customWidth") ? window.localStorage.getItem("customWidth") : window.innerWidth;
   const CANVAS_HEIGHT = window.localStorage.getItem("customHeight") ? window.localStorage.getItem("customHeight") : window.innerHeight;
-  const SEED = window.localStorage.getItem("signature");
+  const SEED = window.localStorage.getItem("seed");
   // number of points in the filament
   const iter = 600;
   // angle step

@@ -1,11 +1,11 @@
 // @ts-nocheck
 import React from "react";
-import Sketch from "react-p5";
+import Sketch from "../utils/P5Sketch";
 
 const Artwork = (props) => {
   const CANVAS_WIDTH = window.localStorage.getItem("customWidth") ? window.localStorage.getItem("customWidth") : window.innerWidth;
   const CANVAS_HEIGHT = window.localStorage.getItem("customHeight") ? window.localStorage.getItem("customHeight") : window.innerHeight;
-  const SEED = window.localStorage.getItem("signature");
+  const SEED = window.localStorage.getItem("seed");
   const ELEMENTS_NUMBER = 200;
   const BLUR_FACTOR = 0.07;
   const ELEMENT_SIZE = 0.04;

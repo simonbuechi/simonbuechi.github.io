@@ -1,10 +1,10 @@
 // @ts-nocheck
 import React from "react";
-import Sketch from "react-p5";
+import Sketch from "../utils/P5Sketch";
 
 const Artwork = (props) => {
   // get seed from localstorage
-  const seed = window.localStorage.getItem("signature");
+  const seed = window.localStorage.getItem("seed");
   // set size to fullscreen
   const canvasWidth = window.innerWidth;
   const canvasHeight = window.innerHeight;

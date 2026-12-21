@@ -1,32 +1,23 @@
-import React, { Suspense, lazy } from "react";
+import React from "react";
 import { createRoot } from "react-dom/client";
-import { HelmetProvider } from "react-helmet-async";
+import { HashRouter } from "react-router-dom";
+import { ThemeProvider } from "@mui/material/styles";
+import CssBaseline from "@mui/material/CssBaseline";
 import theme from "./style/theme";
 import "./i18n/i18n";
-import SplashScreen from "./structure/SplashScreen";
-// import * as serviceWorkerRegistration from "./serviceWorkerRegistration";
-//import reportWebVitals from './reportWebVitals';
-import ThemeProvider from "./utils/ThemeProvider";
-import Router from "./utils/Router";
-import CssBaseline from "@mui/material/CssBaseline";
-//lazy load
-const App = lazy(() => import("./App"));
+import App from "./App";
 
 const container = document.getElementById("root");
 if (!container) throw new Error("Failed to find the root element");
+
 const root = createRoot(container);
 root.render(
-  <HelmetProvider>
-    <Suspense fallback={<SplashScreen />}>
-      <ThemeProvider theme={theme}>
-        <Router>
-          <CssBaseline />
-          <App />
-        </Router>
-      </ThemeProvider>
-    </Suspense>
-  </HelmetProvider>
+  <React.StrictMode>
+    <ThemeProvider theme={theme}>
+      <HashRouter>
+        <CssBaseline />
+        <App />
+      </HashRouter>
+    </ThemeProvider>
+  </React.StrictMode>
 );
-
-// serviceWorkerRegistration.register();
-//reportWebVitals(console.log);

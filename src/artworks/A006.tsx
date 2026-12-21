@@ -1,6 +1,6 @@
 // @ts-nocheck
 import React from "react";
-import Sketch from "react-p5";
+import Sketch from "../utils/P5Sketch";
 import { Shader } from "p5";
 
 const Artwork = (props) => {

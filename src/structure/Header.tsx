@@ -15,22 +15,19 @@ import DialogActions from "@mui/material/DialogActions";
 import Button from "@mui/material/Button";
 import Fab from "@mui/material/Fab";
 import Divider from "@mui/material/Divider";
-//icons
+// icons
 import Icon from "../utils/Icon";
 import { mdiMenu } from "@mdi/js";
-//custom
+// custom
 import Settings from "./Settings";
-//import EthereumSpinner from "./EthereumSpinner";
+import { NAV_ITEMS } from "./navigation";
 
 function Header() {
   const { t } = useTranslation();
   const [dialogMenu, setDialogMenu] = useState(false);
-  const handleDialogMenuOpen = () => {
-    setDialogMenu(true);
-  };
-  const handleDialogMenuClose = () => {
-    setDialogMenu(false);
-  };
+
+  const handleDialogMenuOpen = () => setDialogMenu(true);
+  const handleDialogMenuClose = () => setDialogMenu(false);
 
   return (
     <React.Fragment>
@@ -41,7 +38,7 @@ function Header() {
             mr: 2,
             textAlign: "center",
           }}
-        ></Box>
+        />
       </Grid>
       <Grid size={{ xs: 12, sm: 9, lg: 9, xl: 9 }} sx={{ display: { xs: "none", sm: "block" } }}>
         <Box
@@ -60,11 +57,7 @@ function Header() {
         </Fab>
       </Box>
       <Grid size={{ xs: 12 }} sx={{ display: { xs: "block", sm: "none" } }}>
-        <Box
-          sx={{
-            my: 1,
-          }}
-        >
+        <Box sx={{ my: 1 }}>
           <Typography variant="h1">{t("base.title")}</Typography>
           <Divider />
         </Box>
@@ -77,21 +70,11 @@ function Header() {
             </Typography>
 
             <List>
-              <ListItemButton onClick={handleDialogMenuClose} component={Link} to="/">
-                <ListItemText primary={t("base.navStart")} />
-              </ListItemButton>
-              <ListItemButton onClick={handleDialogMenuClose} component={Link} to="/about">
-                <ListItemText primary={t("base.navAbout")} />
-              </ListItemButton>
-              <ListItemButton onClick={handleDialogMenuClose} component={Link} to="/projects">
-                <ListItemText primary={t("base.navProjects")} />
-              </ListItemButton>
-              <ListItemButton onClick={handleDialogMenuClose} component={Link} to="/arts">
-                <ListItemText primary={t("base.navArts")} />
-              </ListItemButton>
-              <ListItemButton onClick={handleDialogMenuClose} component={Link} to="/contact">
-                <ListItemText primary={t("base.navContact")} />
-              </ListItemButton>
+              {NAV_ITEMS.map((item) => (
+                <ListItemButton key={item.to} onClick={handleDialogMenuClose} component={Link} to={item.to}>
+                  <ListItemText primary={t(item.labelKey)} />
+                </ListItemButton>
+              ))}
               <ListItem>
                 <ListItemText primary={<Settings />} />
               </ListItem>

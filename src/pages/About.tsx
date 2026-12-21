@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Helmet } from "react-helmet-async";
 //images
 import portrait from "../assets/simonbuechi-winter.webp";
 //material-ui
@@ -76,10 +75,8 @@ function About() {
         alignItems: "flex-start",
       }}
     >
-      <Helmet>
-        <title>Simon Buechi | About</title>
-        <meta name="description" content="Simon Buechi Büchi about" />
-      </Helmet>
+      <title>Simon Buechi | About</title>
+      <meta name="description" content="Simon Buechi Büchi about" />
       <Grid size={{ xs: 12, md: 12 }}>
         <Typography variant="h2" gutterBottom>
           {t("about.title")}
@@ -131,7 +128,7 @@ function About() {
           }}
         >
           <div className="skewed-frame skewed-frame--reverse">
-            <img src={portrait} alt="simon buechi winter" />
+            <img src={portrait} alt="simon buechi winter" loading="lazy" />
           </div>
         </Box>
         <Dialog onClose={handleDialogInfoClose} aria-labelledby="dialogInfo" open={dialogInfo}>
