@@ -8,48 +8,26 @@ import Dialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
 import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
+import Link from "@mui/material/Link";
 
-function Settings() {
-  const { t, i18n } = useTranslation();
+export function DisclaimerLink() {
+  const { t } = useTranslation();
   const [dialogDisclaimer, setDialogDisclaimer] = useState(false);
 
-  const currentLang = i18n.resolvedLanguage ?? i18n.language;
-  const isEn = currentLang.startsWith("en");
-  const isDe = currentLang.startsWith("de");
-
-  const handleDialogDisclaimerOpen = () => setDialogDisclaimer(true);
-  const handleDialogDisclaimerClose = () => setDialogDisclaimer(false);
-  const handleLangChange = (lang: string) => () => {
-    void i18n.changeLanguage(lang);
-  };
-
   return (
-    <React.Fragment>
-      <ButtonGroup color="primary" size="small">
-        <Tooltip title={isEn ? "" : t("base.toEnglish")}>
-          <span>
-            <Button onClick={handleLangChange("en")} disabled={isEn}>
-              En
-            </Button>
-          </span>
-        </Tooltip>
-        <Tooltip title={isDe ? "" : t("base.toGerman")}>
-          <span>
-            <Button onClick={handleLangChange("de")} disabled={isDe}>
-              De
-            </Button>
-          </span>
-        </Tooltip>
-      </ButtonGroup>
-      <Box sx={{ mt: 1 }}>
-        <Tooltip title="Disclaimer">
-          <Button size="small" variant="outlined" color="primary" onClick={handleDialogDisclaimerOpen}>
-            Disclaimer
-          </Button>
-        </Tooltip>
-      </Box>
-      <Dialog onClose={handleDialogDisclaimerClose} aria-labelledby="dialogDisclaimer" open={dialogDisclaimer}>
+    <>
+      <Link
+        component="button"
+        type="button"
+        variant="caption"
+        color="textSecondary"
+        underline="hover"
+        onClick={() => setDialogDisclaimer(true)}
+        sx={{ cursor: "pointer" }}
+      >
+        Disclaimer
+      </Link>
+      <Dialog onClose={() => setDialogDisclaimer(false)} aria-labelledby="dialogDisclaimer" open={dialogDisclaimer}>
         <DialogContent>
           <Typography variant="h2" gutterBottom>
             {t("base.dialogFooterTitle")}
@@ -65,12 +43,42 @@ function Settings() {
           </Typography>
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleDialogDisclaimerClose} color="primary" variant="contained" autoFocus>
+          <Button onClick={() => setDialogDisclaimer(false)} color="primary" variant="contained" autoFocus>
             {t("base.close")}
           </Button>
         </DialogActions>
       </Dialog>
-    </React.Fragment>
+    </>
+  );
+}
+
+function Settings() {
+  const { t, i18n } = useTranslation();
+  const currentLang = i18n.resolvedLanguage ?? i18n.language;
+  const isEn = currentLang.startsWith("en");
+  const isDe = currentLang.startsWith("de");
+
+  const handleLangChange = (lang: string) => () => {
+    void i18n.changeLanguage(lang);
+  };
+
+  return (
+    <ButtonGroup color="primary" size="small">
+      <Tooltip title={isEn ? "" : t("base.toEnglish")}>
+        <span>
+          <Button onClick={handleLangChange("en")} disabled={isEn}>
+            En
+          </Button>
+        </span>
+      </Tooltip>
+      <Tooltip title={isDe ? "" : t("base.toGerman")}>
+        <span>
+          <Button onClick={handleLangChange("de")} disabled={isDe}>
+            De
+          </Button>
+        </span>
+      </Tooltip>
+    </ButtonGroup>
   );
 }
 

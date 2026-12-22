@@ -3,7 +3,7 @@ import { createTheme } from "@mui/material/styles";
 //import logo from '../assets/logo.svg';
 
 const black = "#000";
-const fontBrown = "#604941";
+const headingBrown = "#2D211C";
 const iconBrown = "#776A67";
 
 // A custom theme for this app
@@ -77,8 +77,13 @@ const theme = createTheme({
         {
           props: { orientation: "vertical" },
           style: {
-            borderRight: 0,
+            borderRight: "1px solid rgba(93, 64, 55, 0.14)",
             marginRight: 32,
+            "& .MuiTabs-indicator": {
+              width: 3,
+              borderRadius: 2,
+              backgroundColor: brown[700],
+            },
           },
         },
       ],
@@ -88,8 +93,23 @@ const theme = createTheme({
         root: {
           textTransform: "none",
           fontFamily: "Source Serif Pro",
-          fontSize: "1.1rem",
+          fontSize: "1.08rem",
           fontWeight: 400,
+          alignItems: "flex-end",
+          minHeight: 42,
+          paddingRight: 20,
+          borderRadius: "8px 0 0 8px",
+          color: "rgba(0, 0, 0, 0.6)",
+          transition: "background-color 0.2s ease, color 0.2s ease",
+          "&:hover": {
+            color: headingBrown,
+            backgroundColor: "rgba(93, 64, 55, 0.05)",
+          },
+          "&.Mui-selected": {
+            color: headingBrown,
+            fontWeight: 600,
+            backgroundColor: "rgba(93, 64, 55, 0.09)",
+          },
         },
       },
     },
@@ -102,28 +122,26 @@ const theme = createTheme({
           fontWeight: 400,
         },
         h2: {
-          display: "inline-block",
           fontFamily: "Playfair Display",
           fontStyle: "italic",
           fontSize: "2rem",
-          lineHeight: "1.5",
+          lineHeight: "1.45",
           fontWeight: 600,
-          backgroundImage: "linear-gradient(to right, " + black + ", " + fontBrown + ")",
-          color: "transparent",
-          WebkitBackgroundClip: "text",
-          backgroundClip: "text",
-          paddingLeft: 4,
+          color: headingBrown,
         },
         h3: {
           fontSize: "1.3rem",
-          fontWeight: 400,
-          backgroundImage: "linear-gradient(to right, " + black + ", " + fontBrown + ")",
-          color: "transparent",
-          WebkitBackgroundClip: "text",
-          lineHeight: "1.5",
+          fontWeight: 600,
+          color: headingBrown,
+          lineHeight: "1.45",
         },
         body1: {
-          fontSize: "0.875rem",
+          fontSize: "1rem",
+          lineHeight: 1.65,
+        },
+        body2: {
+          fontSize: "0.975rem",
+          lineHeight: 1.65,
         },
       },
     },
@@ -140,9 +158,11 @@ const theme = createTheme({
         {
           props: { variant: "contained", color: "primary" },
           style: {
-            color: "#000",
-            backgroundColor: "#fff",
-            backgroundImage: "linear-gradient(to right, " + brown[200] + " 0%, " + brown[100] + " 100%)",
+            color: "#fff",
+            backgroundColor: brown[700],
+            "&:hover": {
+              backgroundColor: brown[800],
+            },
           },
         },
       ],
@@ -195,27 +215,6 @@ const theme = createTheme({
           paddingBottom: 24,
         },
       },
-    },
-    MuiFab: {
-      styleOverrides: {
-        root: {
-          position: "fixed",
-          zIndex: 1000,
-          bottom: 16,
-          right: 16,
-        },
-      },
-      variants: [
-        {
-          props: { color: "primary" },
-          style: {
-            backgroundColor: brown[500],
-            "&:hover": {
-              backgroundColor: brown[600],
-            },
-          },
-        },
-      ],
     },
     MuiAvatar: {
       variants: [

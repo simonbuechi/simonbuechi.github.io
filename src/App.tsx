@@ -35,7 +35,14 @@ function App() {
   const activeTab = getActiveTab(pathname);
 
   return (
-    <Container maxWidth="lg">
+    <Container
+      maxWidth="lg"
+      sx={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
       <title>Simon Buechi</title>
       <meta name="description" content="Website of Simon Buechi" />
       <Grid
@@ -45,10 +52,12 @@ function App() {
         sx={{
           justifyContent: "center",
           alignItems: "flex-start",
+          alignContent: "flex-start",
+          flex: 1,
         }}
       >
         <Header />
-        <Grid size={{ xs: 12, sm: 3, lg: 3, xl: 3 }}>
+        <Grid size={{ xs: 12, sm: 3, lg: 3, xl: 3 }} sx={{ position: { sm: "sticky" }, top: { sm: 16 } }}>
           <Box sx={{ display: { xs: "none", sm: "block" } }}>
             <Box sx={{ mt: 0 }}>
               <Tabs orientation="vertical" variant="scrollable" value={activeTab}>
@@ -58,9 +67,9 @@ function App() {
               </Tabs>
               <Box
                 sx={{
-                  textAlign: "center",
+                  textAlign: "right",
                   mr: 4,
-                  mt: 2,
+                  mt: 2.5,
                 }}
               >
                 <Settings />
@@ -82,8 +91,8 @@ function App() {
             </Routes>
           </Suspense>
         </Grid>
-        <Footer />
       </Grid>
+      <Footer />
     </Container>
   );
 }

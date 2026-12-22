@@ -3,10 +3,8 @@ import { useTranslation } from "react-i18next";
 //material-ui
 import Typography from "@mui/material/Typography";
 import Grid from "@mui/material/Grid";
-import Zoom from "@mui/material/Zoom";
 import Box from "@mui/material/Box";
-//images
-import portraitBig from "../assets/simonbuechi-hiking.webp";
+import PolaroidStack from "../components/PolaroidStack";
 
 function Start() {
   const { t } = useTranslation();
@@ -30,48 +28,32 @@ function Start() {
         <Box
           sx={{
             mb: 3,
+            maxWidth: "60ch",
           }}
         >
           <Typography variant="h3" gutterBottom>
             {t("about.personTitle")}
           </Typography>
-          <Zoom in style={{ transitionDelay: "150ms" }}>
-            <Typography variant="body2" gutterBottom>
-              {t("start.paragraph1")}
-            </Typography>
-          </Zoom>
-          <Zoom in style={{ transitionDelay: "250ms" }}>
-            <Typography variant="body2" gutterBottom>
-              {t("about.body1")}
-            </Typography>
-          </Zoom>
-          <Zoom in style={{ transitionDelay: "350ms" }}>
-            <Typography variant="body2" gutterBottom>
-              {t("about.body2")}
-            </Typography>
-          </Zoom>
-          <Zoom in style={{ transitionDelay: "450ms" }}>
-            <Typography variant="body2" gutterBottom>
-              {t("about.body3")}
-            </Typography>
-          </Zoom>
-          <Zoom in style={{ transitionDelay: "550ms" }}>
-            <Typography variant="body2" gutterBottom>
-              {t("about.body4")}
-            </Typography>
-          </Zoom>
+          <Typography variant="body2" gutterBottom className="fade-in" style={{ ["--delay" as string]: "60ms" }}>
+            {t("start.paragraph1")}
+          </Typography>
+          <Typography variant="body2" gutterBottom className="fade-in" style={{ ["--delay" as string]: "120ms" }}>
+            {t("about.body1")}
+          </Typography>
+          <Typography variant="body2" gutterBottom className="fade-in" style={{ ["--delay" as string]: "180ms" }}>
+            {t("about.body2")}
+          </Typography>
+          <Typography variant="body2" gutterBottom className="fade-in" style={{ ["--delay" as string]: "240ms" }}>
+            {t("about.body3")}
+          </Typography>
+          <Typography variant="body2" gutterBottom className="fade-in" style={{ ["--delay" as string]: "300ms" }}>
+            {t("about.body4")}
+          </Typography>
         </Box>
       </Grid>
       <Grid size={{ xs: 12, md: 5 }}>
-        <Box
-          className="skewed-frame-container"
-          sx={{
-            mb: 4,
-          }}
-        >
-          <div className="skewed-frame">
-            <img src={portraitBig} alt="simon buechi portrait" fetchPriority="high" />
-          </div>
+        <Box sx={{ mb: 4 }}>
+          <PolaroidStack />
         </Box>
       </Grid>
     </Grid>

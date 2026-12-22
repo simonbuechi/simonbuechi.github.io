@@ -7,12 +7,12 @@ import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
-import Zoom from "@mui/material/Zoom";
 //icons
 import Icon from "../utils/Icon";
 import { mdiChevronDown } from "@mdi/js";
 //images
 import portrait from "../assets/simonbuechi-businessattire.webp";
+import TiltFrame from "../components/TiltFrame";
 
 function Projects() {
   const { t } = useTranslation();
@@ -83,40 +83,41 @@ function Projects() {
       </Grid>
       <Grid size={{ xs: 12, md: 8 }}>
         {projects.map((item, index) => (
-          <Zoom in style={{ transitionDelay: 150 + index * 100 + "ms" }} key={item.title}>
-            <Box
-              sx={{
-                my: 2,
-              }}
-            >
-              <Accordion>
-                <AccordionSummary expandIcon={<Icon path={mdiChevronDown} />}>
-                  <Typography variant="body1">{item.title}</Typography>
-                </AccordionSummary>
-                <AccordionDetails>
-                  <Box>
+          <Box
+            key={item.title}
+            className="fade-in"
+            style={{ ["--delay" as string]: `${50 + index * 45}ms` }}
+            sx={{
+              my: 2,
+            }}
+          >
+            <Accordion>
+              <AccordionSummary expandIcon={<Icon path={mdiChevronDown} />}>
+                <Typography variant="body1">{item.title}</Typography>
+              </AccordionSummary>
+              <AccordionDetails>
+                <Box>
+                  <Typography variant="body2" gutterBottom>
+                    {item.description}
+                  </Typography>
+                  {item.link && (
                     <Typography variant="body2" gutterBottom>
-                      {item.description}
+                      <Button variant="outlined" color="primary" href={item.link} target="_blank" rel="noopener noreferrer">
+                        {item.linkTitle}
+                      </Button>
                     </Typography>
-                    {item.link && (
-                      <Typography variant="body2" gutterBottom>
-                        <Button variant="outlined" color="primary" href={item.link}>
-                          {item.linkTitle}
-                        </Button>
-                      </Typography>
-                    )}
-                  </Box>
-                </AccordionDetails>
-              </Accordion>
-            </Box>
-          </Zoom>
+                  )}
+                </Box>
+              </AccordionDetails>
+            </Accordion>
+          </Box>
         ))}
       </Grid>
       <Grid size={{ xs: 12, md: 4 }}>
         <Box className="skewed-frame-container">
-          <div className="skewed-frame">
+          <TiltFrame>
             <img src={portrait} alt="simon buechi" loading="lazy" />
-          </div>
+          </TiltFrame>
         </Box>
       </Grid>
     </Grid>

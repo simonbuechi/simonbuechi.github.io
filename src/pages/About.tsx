@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 //images
 import portrait from "../assets/simonbuechi-winter.webp";
+import TiltFrame from "../components/TiltFrame";
 //material-ui
 import Typography from "@mui/material/Typography";
 import Grid from "@mui/material/Grid";
@@ -11,7 +12,6 @@ import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemText from "@mui/material/ListItemText";
 import ListItemIcon from "@mui/material/ListItemIcon";
-import Zoom from "@mui/material/Zoom";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
@@ -93,14 +93,12 @@ function About() {
           </Typography>
           <List dense>
             {myContacts.map((item, index) => (
-              <Zoom in style={{ transitionDelay: 50 + index * 100 + "ms" }} key={item.primary}>
-                <div>
-                  <ListItemButton component="a" href={item.link}>
-                    <ListItemIcon color="secondary">{item.icon}</ListItemIcon>
-                    <ListItemText primary={item.primary} secondary={item.secondary} />
-                  </ListItemButton>
-                </div>
-              </Zoom>
+              <div className="fade-in" style={{ ["--delay" as string]: `${40 + index * 50}ms` }} key={item.primary}>
+                <ListItemButton component="a" href={item.link} target="_blank" rel="noopener noreferrer">
+                  <ListItemIcon color="secondary">{item.icon}</ListItemIcon>
+                  <ListItemText primary={item.primary} secondary={item.secondary} />
+                </ListItemButton>
+              </div>
             ))}
           </List>
         </Box>
@@ -110,15 +108,21 @@ function About() {
         <Typography variant="body2" gutterBottom>
           {t("about.aboutSiteBody")}
         </Typography>
-        <Typography gutterBottom>
+        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mt: 1.5 }}>
           <Button variant="outlined" color="primary" onClick={handleDialogInfoOpen} startIcon={<Icon path={mdiInformation} />}>
             {t("start.dialogInfoButton")}
           </Button>
-          &nbsp;
-          <Button variant="outlined" color="primary" href="https://github.com/simonbuechi/simonbuechi.github.io" startIcon={<Icon path={mdiOpenInNew} />}>
+          <Button
+            variant="outlined"
+            color="primary"
+            href="https://github.com/simonbuechi/simonbuechi.github.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            startIcon={<Icon path={mdiOpenInNew} />}
+          >
             {t("about.linkGithub")}
           </Button>
-        </Typography>
+        </Box>
       </Grid>
       <Grid size={{ xs: 12, md: 6 }}>
         <Box
@@ -127,9 +131,9 @@ function About() {
             mb: 4,
           }}
         >
-          <div className="skewed-frame skewed-frame--reverse">
+          <TiltFrame reverse>
             <img src={portrait} alt="simon buechi winter" loading="lazy" />
-          </div>
+          </TiltFrame>
         </Box>
         <Dialog onClose={handleDialogInfoClose} aria-labelledby="dialogInfo" open={dialogInfo}>
           <DialogContent>

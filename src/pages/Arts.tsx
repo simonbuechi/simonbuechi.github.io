@@ -7,7 +7,6 @@ import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
 import Avatar from "@mui/material/Avatar";
 import Chip from "@mui/material/Chip";
-import Zoom from "@mui/material/Zoom";
 import Dialog from "@mui/material/Dialog";
 import CircularProgress from "@mui/material/CircularProgress";
 import AppBar from "@mui/material/AppBar";
@@ -28,7 +27,7 @@ import ListItemText from "@mui/material/ListItemText";
 import Paper from "@mui/material/Paper";
 // icons
 import Icon from "../utils/Icon";
-import { mdiClose, mdiOpenInNew, mdiImage, mdiCheck, mdiRadioboxBlank } from "@mdi/js";
+import { mdiClose, mdiOpenInNew, mdiImage, mdiCheck, mdiRadioboxBlank, mdiRefresh } from "@mdi/js";
 // custom
 import { artworkIndex } from "../artworks/ArtworkIndex";
 
@@ -52,6 +51,7 @@ const Arts = () => {
   const [dialog, setDialog] = useState(false);
   const [currentContent, setCurrentContent] = useState<React.ReactNode>(null);
   const [currentTitle, setCurrentTitle] = useState("");
+  const [runKey, setRunKey] = useState(0);
   const [customCollapsed, setCustomCollapsed] = useState(false);
   const [seed, setSeed] = useState<string | null>(() => window.localStorage.getItem("seed"));
   const [customField, setCustomField] = useState(() => window.localStorage.getItem("seed") ?? "");
@@ -72,6 +72,7 @@ const Arts = () => {
       if (currentArtwork) {
         setCurrentTitle(currentArtwork.primary);
         setCurrentContent(currentArtwork.content);
+        setRunKey((k) => k + 1);
         setDialog(true);
       }
     } else {
@@ -206,45 +207,43 @@ const Arts = () => {
               {artworkIndex.map(
                 (item, index) =>
                   matchesFilter(item) && (
-                    <Zoom in key={item.id}>
-                      <div>
-                        <ListItem
-                          disablePadding
-                          secondaryAction={
-                            <>
-                              {item.staticImage && (
-                                <Tooltip title={t("arts.artworkTooltipImage")}>
-                                  <IconButton
-                                    edge="end"
-                                    href={STATIC_IMAGE_URL + "large/" + item.id + ".jpg"}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                  >
-                                    <Icon path={mdiImage} />
-                                  </IconButton>
-                                </Tooltip>
-                              )}
-                              {item.link && (
-                                <Tooltip title={t("arts.artworkTooltipLink")}>
-                                  <IconButton edge="end" href={item.link} target="_blank" rel="noopener noreferrer">
-                                    <Icon path={mdiOpenInNew} />
-                                  </IconButton>
-                                </Tooltip>
-                              )}
-                            </>
-                          }
-                        >
-                          <ListItemButton component={Link} to={"/arts/" + item.id}>
-                            <Tooltip title={t("arts.artworkTooltipShow")}>
-                              <ListItemAvatar color="secondary">
-                                <Avatar>{index}</Avatar>
-                              </ListItemAvatar>
-                            </Tooltip>
-                            <ListItemText primary={`${item.primary} (${formatDate(item.date)})`} secondary={item.secondary} />
-                          </ListItemButton>
-                        </ListItem>
-                      </div>
-                    </Zoom>
+                    <div className="fade-in" style={{ ["--delay" as string]: `${Math.min(index * 25, 250)}ms` }} key={item.id}>
+                      <ListItem
+                        disablePadding
+                        secondaryAction={
+                          <>
+                            {item.staticImage && (
+                              <Tooltip title={t("arts.artworkTooltipImage")}>
+                                <IconButton
+                                  edge="end"
+                                  href={STATIC_IMAGE_URL + "large/" + item.id + ".jpg"}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  <Icon path={mdiImage} />
+                                </IconButton>
+                              </Tooltip>
+                            )}
+                            {item.link && (
+                              <Tooltip title={t("arts.artworkTooltipLink")}>
+                                <IconButton edge="end" href={item.link} target="_blank" rel="noopener noreferrer">
+                                  <Icon path={mdiOpenInNew} />
+                                </IconButton>
+                              </Tooltip>
+                            )}
+                          </>
+                        }
+                      >
+                        <ListItemButton component={Link} to={"/arts/" + item.id}>
+                          <Tooltip title={t("arts.artworkTooltipShow")}>
+                            <ListItemAvatar color="secondary">
+                              <Avatar>{index}</Avatar>
+                            </ListItemAvatar>
+                          </Tooltip>
+                          <ListItemText primary={`${item.primary} (${formatDate(item.date)})`} secondary={item.secondary} />
+                        </ListItemButton>
+                      </ListItem>
+                    </div>
                   )
               )}
             </List>
@@ -252,16 +251,27 @@ const Arts = () => {
         </Box>
         <Dialog fullScreen onClose={handleDialogClose} aria-labelledby="dialog" open={dialog}>
           <AppBar color="transparent" position="fixed">
-            <Toolbar>
+            <Toolbar sx={{ gap: 1 }}>
               <Button startIcon={<Icon path={mdiClose} />} color="primary" variant="contained" onClick={handleDialogClose}>
                 {currentTitle}
               </Button>
+              <Tooltip title="Re-run">
+                <IconButton
+                  color="primary"
+                  aria-label="Re-run artwork"
+                  onClick={() => setRunKey((k) => k + 1)}
+                  sx={{ backgroundColor: "rgba(255,255,255,0.85)", "&:hover": { backgroundColor: "#fff" } }}
+                >
+                  <Icon path={mdiRefresh} />
+                </IconButton>
+              </Tooltip>
             </Toolbar>
           </AppBar>
-          <Suspense fallback={<CircularProgress color="primary" />}>{currentContent}</Suspense>
+          <Suspense fallback={<CircularProgress color="primary" />}>
+            <Box key={`${id ?? ""}-${seed ?? ""}-${runKey}`}>{currentContent}</Box>
+          </Suspense>
         </Dialog>
       </Grid>
-      <Grid size={{ xs: 12, md: 4 }}>&nbsp;</Grid>
     </Grid>
   );
 };

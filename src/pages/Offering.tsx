@@ -14,7 +14,6 @@ import ListItemSecondaryAction from "@mui/material/ListItemSecondaryAction";
 import Divider from "@mui/material/Divider";
 import Tooltip from "@mui/material/Tooltip";
 import Rating from "@mui/material/Rating";
-import Zoom from "@mui/material/Zoom";
 import Accordion from "@mui/material/Accordion";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -92,32 +91,30 @@ function SkillAccordion({ title, items }: { title: string; items: SkillItem[] })
             <List>
               <Divider />
               {items.map((item, index) => (
-                <Zoom in style={{ transitionDelay: `${150 + index * 100}ms` }} key={item.text}>
-                  <div>
-                    <ListItem>
-                      {item.avatarSrc && (
-                        <ListItemAvatar>
-                          <Avatar src={item.avatarSrc} variant="rounded" />
-                        </ListItemAvatar>
-                      )}
-                      {item.icon && <ListItemIcon>{item.icon}</ListItemIcon>}
-                      <ListItemText
-                        primary={item.text}
-                        secondary={
-                          <Box sx={{ display: { sm: "none" } }}>
-                            <Rating name={`rating-sm-${item.text}`} value={item.rating} max={3} readOnly />
-                          </Box>
-                        }
-                      />
-                      <Tooltip title={RATING_LABELS[item.rating]}>
-                        <ListItemSecondaryAction sx={{ display: { xs: "none", sm: "block" } }}>
-                          <Rating name={`rating-${item.text}`} value={item.rating} max={3} readOnly />
-                        </ListItemSecondaryAction>
-                      </Tooltip>
-                    </ListItem>
-                    <Divider />
-                  </div>
-                </Zoom>
+                <div className="fade-in" style={{ ["--delay" as string]: `${50 + index * 45}ms` }} key={item.text}>
+                  <ListItem>
+                    {item.avatarSrc && (
+                      <ListItemAvatar>
+                        <Avatar src={item.avatarSrc} variant="rounded" />
+                      </ListItemAvatar>
+                    )}
+                    {item.icon && <ListItemIcon>{item.icon}</ListItemIcon>}
+                    <ListItemText
+                      primary={item.text}
+                      secondary={
+                        <Box sx={{ display: { sm: "none" } }}>
+                          <Rating name={`rating-sm-${item.text}`} value={item.rating} max={3} readOnly />
+                        </Box>
+                      }
+                    />
+                    <Tooltip title={RATING_LABELS[item.rating]}>
+                      <ListItemSecondaryAction sx={{ display: { xs: "none", sm: "block" } }}>
+                        <Rating name={`rating-${item.text}`} value={item.rating} max={3} readOnly />
+                      </ListItemSecondaryAction>
+                    </Tooltip>
+                  </ListItem>
+                  <Divider />
+                </div>
               ))}
             </List>
           </Box>

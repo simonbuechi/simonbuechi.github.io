@@ -43,6 +43,23 @@ h6 {
   font-weight: normal;
 }
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.42s ease-out forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
 .skewed-frame-container {
   display: flex;
   justify-content: center;
@@ -85,4 +102,16 @@ h6 {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+
+  .skewed-frame {
+    transition: none;
+  }
 }
